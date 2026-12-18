@@ -1,0 +1,22 @@
+# Finales de línea LF en el repositorio y en cada copia (Windows, Mac o Linux).
+# Así nadie ve «cambiaron todas las líneas» solo por guardar en otro sistema.
+* text=auto eol=lf
+
+# Scripts de Windows: necesitan CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binarios: Git no los toca
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.mp3 binary
+*.mp4 binary
+*.woff binary
+*.woff2 binary
+*.pdf binary
+*.zip binary

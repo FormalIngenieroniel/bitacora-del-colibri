@@ -1,0 +1,41 @@
+# Revisión automática: corre en GitHub con cada push y cada pull request.
+# Si algo falla, el commit queda con una X roja y el paso en rojo dice qué arreglar.
+# Es opcional: si no la quieren, borren este archivo.
+name: Revisar
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Sintaxis de los .js (una coma de menos deja toda la página en la pantalla de carga)
+        run: |
+          fallo=0
+          for f in *.js datos/*.mjs; do
+            if ! node --check "$f"; then
+              echo "::error file=$f::Error de sintaxis en $f. Revisa comas, comillas y llaves cerca de la línea indicada arriba."
+              fallo=1
+            fi
+          done
+          exit $fallo
+
+      - name: catalogos.sql al día con listen-data.js y map-data.js
+        run: |
+          node datos/generar-catalogos.mjs
+          if ! git diff --quiet -- datos/catalogos.sql; then
+            git --no-pager diff -- datos/catalogos.sql | head -40
+            echo "::error file=datos/catalogos.sql::Cambiaron preguntas, pistas, trinos, roles, países, regiones o proyectos y catalogos.sql quedó viejo. Corre «node datos/generar-catalogos.mjs», sube datos/catalogos.sql y avisa para cargarlo en la base."
+            exit 1
+          fi
+
+      - name: exportar.py compila
+        run: python3 -m py_compile datos/exportar.py

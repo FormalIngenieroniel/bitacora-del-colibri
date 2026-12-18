@@ -1,0 +1,45 @@
+# Lo que NUNCA se sube al repositorio de la Bitácora del Colibrí.
+# Si algo de esta lista aparece en «git status», no lo agregues a la fuerza.
+
+# Secretos: contraseñas, cadenas de conexión y llaves viven solo en el hosting
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ecdsa*
+id_ed25519*
+
+# Datos reales de la base: los exportes y respaldos tienen datos de personas
+bitacora-exportes/
+exportes/
+respaldos/
+*.xlsx
+*.xls
+*.csv
+*.parquet
+*.dump
+*.backup
+
+# Fotos originales (pesadas y con metadatos, como la ubicación GPS)
+fotos-originales/
+
+# Salidas que se generan solas
+public/
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.vscode/
+.idea/

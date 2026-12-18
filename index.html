@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bitácora del Colibrí · Scouts de Colombia</title>
+<meta name="description" content="Memoria, proyectos y voces del escultismo colombiano · Colombian scouting memory, projects and voices.">
+<meta name="theme-color" content="#07080f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Jost:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="listen.css">
+</head>
+<body>
+<noscript><style>.loader{display:none!important}.page{display:block!important}.rv{opacity:1!important;transform:none!important}</style></noscript>
+
+<div class="bg" id="bg" aria-hidden="true">
+  <div class="eras" id="eraBg"></div>
+  <div class="aurora"><i></i><i></i><i></i></div>
+  <div class="waves" id="waves"></div>
+  <canvas id="stars"></canvas>
+  <div class="drift" id="drift"></div>
+  <div class="spot"></div>
+</div>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="lp lp-l"></div><div class="lp lp-r"></div>
+  <div class="lc">
+    <div class="lshapes" id="lshapes"></div>
+    <p class="lt">Bitácora del Colibrí</p>
+    <div class="lbar"><i id="lbar"></i></div>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#/inicio" aria-label="Bitácora del Colibrí · Inicio">
+    <span class="brand-shapes" aria-hidden="true"></span>
+    <span class="brand-text">Bitácora <b>del Colibrí</b></span>
+  </a>
+  <nav class="links" aria-label="Principal">
+    <a href="#/inicio" data-route="inicio" data-i18n="nav_home">Inicio</a>
+    <a href="#/memoria" data-route="memoria" data-i18n="nav_memory">Memoria</a>
+    <a href="#/mapa" data-route="mapa" data-i18n="nav_map">Mapa</a>
+    <a href="#/escucha" data-route="escucha" data-i18n="nav_listen">Colombia escucha</a>
+  </nav>
+  <button class="lang" id="lang" aria-label="Cambiar idioma / Change language">EN</button>
+</header>
+
+<main id="app">
+
+<!-- 1 · BIENVENIDA -->
+<section class="page" id="page-inicio" data-route="inicio" aria-labelledby="t-inicio">
+  <div class="hero">
+    <div class="orbits" id="orbits" aria-hidden="true"></div>
+    <div class="hero-in">
+      <p class="eyebrow rv" data-i18n="hero_eyebrow">ILT · Interamérica</p>
+      <h1 id="t-inicio" class="rv spark" style="--d:.08s"><span class="silver">Bitácora</span><br><span class="gold">del Colibrí</span></h1>
+      <span class="bar rv" style="--d:.16s"></span>
+      <p class="lead rv" style="--d:.24s" data-i18n="hero_lead">Un recorrido digital por la memoria y el servicio del escultismo colombiano.</p>
+      <div class="hero-actions rv" style="--d:.32s">
+        <a class="btn btn-gold" href="#/memoria" data-i18n="hero_cta">Comenzar el recorrido</a>
+        <a class="btn btn-silver" href="#/escucha" data-i18n="hero_cta2">Dejar mi voz</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="words" aria-hidden="true"><div class="words-track" id="words"></div></div>
+
+  <div class="sheet">
+    <div class="wrap">
+      <h2 class="sec-title rv spark" data-i18n="route_title">Tres paradas para conocernos</h2>
+      <div class="stops">
+        <a class="stop rv" href="#/memoria"><span class="stop-n">01</span><h3 data-i18n="nav_memory">Memoria</h3><p data-i18n="stop1"></p><span class="more" data-i18n="more">Entrar →</span></a>
+        <a class="stop rv" href="#/mapa" style="--d:.1s"><span class="stop-n">02</span><h3 data-i18n="nav_map">Mapa</h3><p data-i18n="stop2"></p><span class="more" data-i18n="more">Entrar →</span></a>
+        <a class="stop rv" href="#/escucha" style="--d:.2s"><span class="stop-n">03</span><h3 data-i18n="nav_listen">Colombia escucha</h3><p data-i18n="stop3"></p><span class="more" data-i18n="more">Entrar →</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · MEMORIA -->
+<section class="page" id="page-memoria" data-route="memoria" aria-labelledby="t-memoria">
+  <header class="band"><div class="band-in">
+    <p class="eyebrow" data-i18n="a_eyebrow">Parada 1</p>
+    <h1 id="t-memoria" class="spark gold" data-i18n="a_title">Memoria del escultismo colombiano</h1><span class="bar"></span>
+    <p class="lead" data-i18n="a_lead"></p>
+  </div></header>
+  <div class="tl2" id="tl2">
+    <div class="tl2-line" id="tlLine">
+      <div class="tl2-rail"></div><div class="tl2-ticks"><i></i></div>
+      <div class="tl2-flow" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="tl2-hit" id="tlHit"></div>
+    </div>
+    <div class="tl2-top">
+      <button class="tl2-orb" id="tlOrb" type="button" role="slider" aria-orientation="vertical"><i class="cv up"></i><b id="tlYear">1920</b><i class="cv dn"></i></button>
+      <p class="tl2-hint" id="tlHint" role="status"></p>
+    </div>
+    <nav class="tl2-eras" id="eraBar"></nav>
+    <div class="tl2-world" id="tlWorld"><div class="tl2-frames" id="tlFrames"></div></div>
+  </div>
+  <div class="sheet"><div class="wrap">
+    <aside class="ask rv"><span class="ask-k" data-i18n="reflect">Para reflexionar</span><p id="memPrompt"></p></aside>
+  </div></div>
+  <div class="pager"></div>
+</section>
+
+<!-- 3 · MAPA -->
+<section class="page" id="page-mapa" data-route="mapa" aria-labelledby="t-mapa">
+  <header class="band"><div class="band-in">
+    <p class="eyebrow" data-i18n="b_eyebrow">Parada 2</p>
+    <h1 id="t-mapa" class="spark gold" data-i18n="b_title">Mapa de proyectos destacados</h1><span class="bar"></span>
+    <p class="lead" data-i18n="b_lead"></p>
+  </div></header>
+  <div class="sheet"><div class="wrap">
+    <div class="mp" id="mp"></div>
+  </div></div>
+  <div class="pager"></div>
+</section>
+
+<!-- 4 · ESCUCHA -->
+<section class="page" id="page-escucha" data-route="escucha" aria-labelledby="t-escucha">
+  <header class="band"><div class="band-in">
+    <p class="eyebrow" data-i18n="c_eyebrow">Parada 3</p>
+    <h1 id="t-escucha" class="spark gold" data-i18n="c_title">Colombia escucha</h1><span class="bar"></span>
+    <p class="lead" data-i18n="c_lead"></p>
+  </div></header>
+  <!-- el bosque de los cantos: entrada, recorrido por cinco árboles y subsuelo (listen.js) -->
+  <div class="vz" id="vz"></div>
+  <div class="pager"></div>
+</section>
+</main>
+
+<nav class="tabs" id="tabs" aria-label="Principal móvil">
+  <a href="#/inicio" data-route="inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-i18n="nav_home">Inicio</span></a>
+  <a href="#/memoria" data-route="memoria"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="nav_memory">Memoria</span></a>
+  <a href="#/mapa" data-route="mapa"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i18n="nav_map">Mapa</span></a>
+  <a href="#/escucha" data-route="escucha"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.2-4.4A8 8 0 1 1 21 12z"/></svg><span data-i18n="nav_listen_s">Escucha</span></a>
+</nav>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbT" hidden>
+  <div class="lb-bd" data-close></div>
+  <figure class="lb-fig">
+    <div class="lb-frame frm" id="lbFrame"><span class="fr-body"><img id="lbImg" alt=""><span class="fr-gl"></span></span></div>
+    <figcaption class="lb-cap"><span class="lb-meta" id="lbM"></span><h3 id="lbT"></h3><p id="lbP"></p></figcaption>
+  </figure>
+  <button class="lb-x" id="lbX" type="button" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<div class="mm" id="mm" role="dialog" aria-modal="true" aria-labelledby="mmT" hidden>
+  <div class="mm-bd" data-close></div>
+  <article class="mm-card" id="mmCard">
+    <button class="mm-x" id="mmX" type="button" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="mm-steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="mm-era" id="mmE"></p>
+    <p class="eyebrow" id="mmM"></p>
+    <h3 id="mmT" class="spark gold"></h3>
+    <span class="bar"></span>
+    <blockquote class="mm-q" id="mmP"></blockquote>
+    <p class="mm-by" id="mmBy"></p>
+    <p class="mm-prog" id="mmProg"></p>
+  </article>
+</div>
+
+<script src="shapes.js"></script>
+<script src="data.js"></script>
+<script src="timeline-data.js"></script>
+<script src="timeline.js"></script>
+<script src="collection.js"></script>
+<script src="memories.js"></script>
+<script src="map-geo.js"></script>
+<script src="map-icons.js"></script>
+<script src="map-data.js"></script>
+<script src="map.js"></script>
+<script src="listen-data.js"></script>
+<script src="listen-art.js"></script>
+<script src="listen.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
